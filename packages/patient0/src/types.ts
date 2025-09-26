@@ -1,6 +1,6 @@
-export interface BedrockClientConfig {
-  region?: string;
-  modelId?: string;
+export interface RuleClientConfig {
+  commandTimeout?: number;
+  caseSensitive?: boolean;
 }
 
 export interface MCPServerConfig {

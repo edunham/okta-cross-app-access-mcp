@@ -604,7 +604,7 @@ class MCPWebServer {
           if (!session?.ruleState?.isInitialized) {
             socket.emit('session_restored', {
               success: false,
-              error: 'No existing Bedrock session found',
+              error: 'No existing rule parser session found',
             });
             return;
           }
@@ -668,7 +668,7 @@ class MCPWebServer {
   }
 
   /**
-   * Initiates authentication flow after Bedrock connection is established
+   * Initiates authentication flow after rule parser connection is established
    */
   private async initiate_auth(): Promise<void> {
     try {
