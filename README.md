@@ -12,6 +12,11 @@
 
 A proof-of-concept demonstrating how a Model Context Protocol (MCP) can leverage the [Identity Assertion Authorization Grant](https://datatracker.ietf.org/doc/html/draft-parecki-oauth-identity-assertion-authz-grant) specification to enable secure and interoperable authorization of MCP clients within enterprise environments, using existing identity infrastructure.
 
+## Deployment Options
+
+- **Agent0**: Full AI-powered implementation using AWS Bedrock LLM (requires AWS credentials)
+- **Patient0**: Rule-based parser with no cloud dependencies (perfect for testing MCP concepts locally)
+
 ![Test Flow](images/agent0_caa_flow.gif)
 
 # Table of Contents
@@ -65,18 +70,18 @@ Edit the following files to fill in required values:
 
 **Required fields:**
 
-| File                                       | Variable Name             | Values                                |
-| ------------------------------------------ | ------------------------- | ------------------------------------- |
-| `packages/authorization-server/.env.todo`  | `CUSTOMER1_EMAIL_DOMAIN`  | `tables.fake`                         |
-|                                            | `CUSTOMER1_AUTH_ISSUER`   | `https://{orgDomain}.oktapreview.com` |
-|                                            | `CUSTOMER1_CLIENT_ID`     | `<OIDC client id at IdP>`             |
-|                                            | `CUSTOMER1_CLIENT_SECRET` | `<OIDC client secret at IdP>`         |
-| `packages/authorization-server/.env.agent` | `CUSTOMER1_EMAIL_DOMAIN`  | `tables.fake`                         |
-|                                            | `CUSTOMER1_AUTH_ISSUER`   | `https://{orgDomain}.oktapreview.com` |
-|                                            | `CUSTOMER1_CLIENT_ID`     | `<OIDC client id at IdP>`             |
-|                                            | `CUSTOMER1_CLIENT_SECRET` | `<OIDC client secret at IdP>`         |
-| `packages/agent0/.env`                     | `AWS_ACCESS_KEY_ID`       | `<your AWS access key id>`            |
-|                                            | `AWS_SECRET_ACCESS_KEY`   | `<your AWS secret access key>`        |
+| File                                       | Variable Name             | Values                                | Required For |
+| ------------------------------------------ | ------------------------- | ------------------------------------- | ------------ |
+| `packages/authorization-server/.env.todo`  | `CUSTOMER1_EMAIL_DOMAIN`  | `tables.fake`                         | All          |
+|                                            | `CUSTOMER1_AUTH_ISSUER`   | `https://{orgDomain}.oktapreview.com` | All          |
+|                                            | `CUSTOMER1_CLIENT_ID`     | `<OIDC client id at IdP>`             | All          |
+|                                            | `CUSTOMER1_CLIENT_SECRET` | `<OIDC client secret at IdP>`         | All          |
+| `packages/authorization-server/.env.agent` | `CUSTOMER1_EMAIL_DOMAIN`  | `tables.fake`                         | All          |
+|                                            | `CUSTOMER1_AUTH_ISSUER`   | `https://{orgDomain}.oktapreview.com` | All          |
+|                                            | `CUSTOMER1_CLIENT_ID`     | `<OIDC client id at IdP>`             | All          |
+|                                            | `CUSTOMER1_CLIENT_SECRET` | `<OIDC client secret at IdP>`         | All          |
+| `packages/agent0/.env`                     | `AWS_ACCESS_KEY_ID`       | `<your AWS access key id>`            | Agent0 only  |
+|                                            | `AWS_SECRET_ACCESS_KEY`   | `<your AWS secret access key>`        | Agent0 only  |
 
 > **How to retrieve these values:**
 >
@@ -109,18 +114,17 @@ yarn start
 ```
 
 > - This command launches all backend and frontend services in parallel, each on its own port, so you can develop and test the full system at once.
-> - If you prefer, you can manually open 4 terminals and run the following commands individually for more control:
->   - `yarn dev:agent0`
->   - `yarn auth:agent0`
->   - `yarn dev:todo0`
->   - `yarn auth:todo0`
+> - If you prefer, you can manually open terminals and run commands individually for more control:
+>   - **Full system (requires AWS)**: `yarn dev:agent0`, `yarn auth:agent0`, `yarn dev:todo0`, `yarn auth:todo0`
+>   - **No cloud dependencies**: `yarn dev:patient0`, `yarn dev:todo0`, `yarn auth:todo0`
 
 ## Open the Application UIs
 
 To access the application interfaces, open your browser and navigate to:
 
 - [http://localhost:3001/](http://localhost:3001/) (Todo0)
-- [http://localhost:3000/](http://localhost:3000/) (Agent0)
+- [http://localhost:3000/](http://localhost:3000/) (Agent0 - requires AWS Bedrock)
+- [http://localhost:3002/](http://localhost:3002/) (Patient0 - no AI/cloud dependencies)
 
 ## 5. Verify Your Setup
 
